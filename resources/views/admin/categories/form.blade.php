@@ -9,7 +9,10 @@
     <div>
         <label class="text-sm font-medium">Nama Kategori</label>
         <input name="name" value="{{ old('name', $category->name) }}" class="w-full border rounded-lg px-3 py-2 mt-1" required>
-    </div>
+    @error('name')
+    <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
+@enderror
+</div>
     <div class="flex gap-3">
         <button class="bg-indigo-600 text-white px-6 py-2 rounded-lg">Simpan</button>
         <a href="{{ route('admin.categories.index') }}" class="px-6 py-2 border rounded-lg">Batal</a>
