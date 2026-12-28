@@ -37,7 +37,11 @@ class VoucherController extends Controller
     {
         return view('admin.vouchers.form', ['voucher' => new Voucher(['type' => 'percent', 'quota' => 100, 'min_purchase' => 0, 'is_active' => true])]);
     }
-
+    /**
+     * Menyimpan voucher baru.
+     * Input divalidasi dengan rules(), kode diubah ke huruf besar,
+     * status aktif diambil dari checkbox, lalu disimpan ke database.
+     */
     public function store(Request $request)
     {
         $data = $request->validate($this->rules($request));
@@ -52,7 +56,11 @@ class VoucherController extends Controller
     {
         return view('admin.vouchers.form', compact('voucher'));
     }
-
+    /**
+     * Memperbarui voucher yang sudah ada.
+     * Validasinya sama dengan store(), tetapi kode milik voucher ini
+     * dikecualikan dari cek kode kembar.
+     */
     public function update(Request $request, Voucher $voucher)
     {
         $data = $request->validate($this->rules($request, $voucher));
