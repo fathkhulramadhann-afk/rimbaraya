@@ -19,13 +19,16 @@ class Voucher extends Model
         }
         return null;
     }
-
+    /**
+     * Menghitung potongan: persen dari subtotal atau nominal tetap.
+     * Potongan tidak boleh melebihi subtotal.
+     */
     public function discountFor(int $subtotal): int
     {
         $d = $this->type === 'percent' ? intdiv($subtotal * $this->value, 100) : $this->value;
         return min($d, $subtotal);
     }
-
+    /** Teks nilai voucher untuk ditampilkan, misalnya 10% atau Rp 10.000. */
     public function getLabelAttribute(): string
     {
         return $this->type === 'percent' ? "{$this->value}%" : 'Rp ' . number_format($this->value, 0, ',', '.');
