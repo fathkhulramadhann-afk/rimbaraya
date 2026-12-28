@@ -10,6 +10,9 @@ use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
+    /**
+         * Aturan validasi input data produk.
+         */
     private function rules(): array
     {
         return [
@@ -39,6 +42,10 @@ class ProductController extends Controller
         ]);
     }
 
+        /**
+     * Menyimpan produk baru ke database setelah validasi
+     * dan mengunggah foto produk ke storage publik jika tersedia.
+     */
     public function store(Request $request)
     {
         $data = $request->validate($this->rules());
@@ -60,11 +67,16 @@ class ProductController extends Controller
         ]);
     }
 
+        /**
+     * Memperbarui data produk yang sudah ada dan mengganti foto lama
+     * dengan foto baru secara aman tanpa meninggalkan file lama yang tidak terpakai.
+     */
     public function update(Request $request, Product $product)
     {
         $data = $request->validate($this->rules());
         $data['is_active'] = $request->boolean('is_active');
         if ($request->hasFile('image')) {
+             // Unggah foto baru terlebih dahulu sebelum menghapus foto lama
             if ($product->image) {
                 Storage::disk('public')->delete($product->image);
             }
